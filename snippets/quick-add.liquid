@@ -65,7 +65,7 @@
         %}
       {%- endif -%}
       {%- if product.variants.size > 1 -%}
-        <button
+        <!-- <button
           class="button quick-add__button quick-add__button--choose"
           {% comment %} type="submit" is the default, so we explicitly set it to "button" to prevent the ProductFormComponent.handleSubmit from being triggered {% endcomment %}
           type="button"
@@ -84,7 +84,7 @@
               {{ add_to_cart_text }}
             </span>
           </span>
-        </button>
+        </button> -->
       {%- endif -%}
     {%- endform -%}
   </product-form-component>
