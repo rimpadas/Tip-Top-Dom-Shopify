@@ -1,0 +1,450 @@
+
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="
+    section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }}
+    {% if section.settings.section_height != "" %} {{ section.settings.section_height | prepend: "section--height-" }}{% endif %}
+  "
+>
+  {% render 'background-media',
+    background_media: section.settings.background_media,
+    background_video: section.settings.video,
+    background_video_position: section.settings.video_position,
+    background_image: section.settings.background_image,
+    background_image_position: section.settings.background_image_position
+  %}
+
+  <!-- <div
+    class="
+      spacing-style
+      layout-panel-flex
+      layout-panel-flex--{{ section.settings.content_direction }}
+      section-content-wrapper
+      {% if section.settings.vertical_on_mobile %} mobile-column{% endif %}
+    "
+    style="
+      {% render 'layout-panel-style', settings: section.settings %}
+      {%  render 'spacing-style', settings: section.settings %}
+    "
+  >
+    {% content_for 'blocks' %}
+  </div> -->
+<footer class="custom-footer">
+  <div class="footer-top">
+    <div class="footer-col-left">
+      <div class="footer-help">
+        <h2>How can we help you?</h2>
+        <a href="#" class="button-secondary">
+          <div>Follow On Shop</div>
+          <span class="footer-arrow-icon"><svg xmlns="http://www.w3.org/2000/svg" width="68" height="68" viewBox="0 0 68 68" fill="none">
+<rect y="34.043" width="47.4936" height="47.4936" rx="23.7468" transform="rotate(-45 0 34.043)" fill="#E02B07"/>
+<path d="M40.0052 28.6997C40.0052 28.1035 39.5219 27.6203 38.9258 27.6203H29.2112C28.6151 27.6203 28.1318 28.1035 28.1318 28.6997C28.1318 29.2958 28.6151 29.7791 29.2112 29.7791H37.8464V38.4143C37.8464 39.0104 38.3297 39.4937 38.9258 39.4937C39.5219 39.4937 40.0052 39.0104 40.0052 38.4143V28.6997ZM27.4771 40.1484L28.2403 40.9117L39.6891 29.4629L38.9258 28.6997L38.1626 27.9364L26.7138 39.3852L27.4771 40.1484Z" fill="#FFFAEE"/>
+</svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col-right">
+      <div class="footer-links">
+        <ul>
+          <li><a href="/policies/refund-policy">/ Refund policy</a></li>
+          <li><a href="/policies/privacy-policy">/ Privacy policy</a></li>
+          <li><a href="/policies/terms-of-service">/ Terms of service</a></li>
+          <li><a href="/policies/shipping-policy">/ Shipping policy</a></li>
+          <li><a href="/pages/contact">/ Contact information</a></li>
+        </ul>
+      </div>
+      <div class="footer-dropdowns">
+        <form method="post" action="{{ routes.cart_url }}" id="CountrySelectorForm">
+  <label for="CountrySelector">Country/region</label>
+  <select name="country_code" id="CountrySelector" onchange="this.form.submit()">
+    {% for country in localization.available_countries %}
+      <option value="{{ country.iso_code }}"
+        {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+        {{ country.name }} | {{ country.currency.iso_code }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+        <div class="footer-language">
+          <label for="language_select">Language</label>
+          <select id="language_select" name="language">
+            <option value="en">ENG</option>
+            <option value="fr">FR</option>
+            <option value="es">ES</option>
+          </select>
+        </div>
+        <!-- <form method="post" action="{{ routes.localizations_url }}" id="LanguageSelectorForm">
+  <label for="LanguageSelector">Language</label>
+  <select name="locale_code" id="LanguageSelector" onchange="this.form.submit()">
+    {% for locale in localization.available_locales %}
+      <option value="{{ locale.iso_code }}"
+        {% if locale.iso_code == localization.locale.iso_code %}selected{% endif %}>
+        {{ locale.endonym_name }}
+      </option>
+    {% endfor %}
+  </select>
+</form> -->
+      </div>
+    </div>
+  </div>
+
+ <div class="footer-bottom">
+  <p>© {{ 'now' | date: "%Y" }}, Tip Top Dorm Shop. Powered by Shopify</p>
+  <div class="footer-payments">
+    <img src="{{ 'Visa.svg' | asset_url }}" width="34" height="23" alt="Visa">
+    <img src="{{ 'Amex.svg' | asset_url }}" width="34" height="23" alt="Visa">
+    <img src="{{ 'Mastercard.svg' | asset_url }}" width="34" height="23" alt="Mastercard">
+    <img src="{{ 'PayPal.svg' | asset_url }}" width="34" height="23" alt="PayPal">
+      <img src="{{ 'GooglePay.svg' | asset_url }}" width="34" height="23" alt="PayPal">
+      <img src="{{ 'ApplePay.svg' | asset_url }}" width="34" height="23" alt="PayPal">
+      <img src="{{ 'gpay.svg' | asset_url }}" width="34" height="23" alt="PayPal">
+  </div>
+</div>
+  <div><img src="{{ 'footer-watermark.webp' | asset_url }}" width="auto" height="auto" alt="PayPal"></div>
+</footer>
+
+
+
+</div>
+
+{% schema %}
+{
+  "name": "t:names.footer",
+  "class": "section-wrapper",
+  "tag": "footer",
+  "blocks": [
+    {
+      "type": "_divider"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "email-signup"
+    },
+    {
+      "type": "follow-on-shop"
+    },
+    {
+      "type": "footer-utilities"
+    },
+    {
+      "type": "group"
+    },
+    {
+      "type": "icon"
+    },
+    {
+      "type": "image"
+    },
+    {
+      "type": "menu"
+    },
+    {
+      "type": "payment-icons"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "logo"
+    },
+    {
+      "type": "jumbo-text"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "content_direction",
+      "label": "t:settings.direction",
+      "options": [
+        {
+          "value": "column",
+          "label": "t:options.vertical"
+        },
+        {
+          "value": "row",
+          "label": "t:options.horizontal"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "checkbox",
+      "id": "vertical_on_mobile",
+      "label": "t:settings.vertical_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "space-between",
+          "label": "t:options.space_between"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "t:settings.position",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.top"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.bottom"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "align_baseline",
+      "label": "t:settings.align_baseline",
+      "default": false,
+      "visible_if": "{{ section.settings.vertical_alignment == 'flex-end' }}"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment_flex_direction_column",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.content_direction != 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment_flex_direction_column",
+      "label": "t:settings.position",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.top"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.bottom"
+        },
+        {
+          "value": "space-between",
+          "label": "t:options.space_between"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.content_direction == 'column' }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "t:content.size"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "t:settings.height",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.auto"
+        },
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "background_media",
+      "label": "t:settings.background_media",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "image",
+          "label": "t:options.image"
+        },
+        {
+          "value": "video",
+          "label": "t:options.video"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:settings.video",
+      "visible_if": "{{ section.settings.background_media == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "video_position",
+      "label": "t:settings.video_position",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:options.cover"
+        },
+        {
+          "value": "contain",
+          "label": "t:options.contain"
+        }
+      ],
+      "default": "cover",
+      "visible_if": "{{ section.settings.background_media == 'video' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:settings.image",
+      "visible_if": "{{ section.settings.background_media == 'image' }}"
+    },
+    {
+      "type": "select",
+      "id": "background_image_position",
+      "label": "t:settings.image_position",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:options.cover"
+        },
+        {
+          "value": "fit",
+          "label": "t:options.fit"
+        }
+      ],
+      "default": "cover",
+      "visible_if": "{{ section.settings.background_media == 'image' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

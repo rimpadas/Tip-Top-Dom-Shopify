@@ -1,0 +1,248 @@
+/* Header */
+.nav-menu {
+  display: none;
+}
+@media (min-width: 750px) {
+  .nav-menu {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: ##343A42;
+  font-weight: 400;
+  position: relative;
+  font-size: 18px;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #000;
+  border-radius: 12px;
+  padding: 10px 0;
+  min-width: 180px;
+  z-index: 1000;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 20px;
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+  
+}
+
+/* product list: view button */
+.view-all-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 60px;
+}
+
+.view-all-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #343A42;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.view-all-button:hover {
+  background-color: #333;
+  color: #fff;
+  border-color: #333;
+}
+
+.view-all-icon {
+  margin-left: 8px;
+  display: inline-flex;
+}
+
+.view-all-button:hover svg path {
+  fill: #fff;
+}
+
+@media (min-width: 750px) {
+  .view-all-wrapper {
+  padding-bottom: 80px;
+}
+}
+
+/* collection list: button */
+.hover-card {
+  position: relative;
+}
+
+.hover-card-button {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hover-card:hover .hover-card-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hover-card-button {
+  z-index: 2;
+}
+
+/* footer */
+.custom-footer {
+  background: #FFFAEE;
+  padding: 40px 40px 0px 0px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.footer-col-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-help h2 {
+  font-weight: 600;
+  font-size: 30px;
+}
+
+.button-secondary {
+  display: inline-block;
+  padding: 0px 12px 13px 0px;
+  color: #090808;
+  background-color: #FFFAEE;
+  font-size: 22.38px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.button-secondary:hover {
+  color: #5E5E5E;
+  border-color: #090808;
+  text-decoration: underline;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #090808;
+  font-size: 18px;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #5E5E5E; /* A subtle gray or choose a brand color */
+  text-decoration: underline;
+}
+
+.footer-dropdowns {
+  display: flex;
+  gap: 40px;
+}
+
+.footer-dropdowns label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 10px;
+  margin-top: 12px;
+  color: #090808;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.footer-dropdowns select {
+  padding: 15px 0px;
+  border: 1px solid #FFFAEE;
+  color: #090808;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  font-size: 0.9rem;
+  display: block;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.footer-payments {
+  display: flex;
+  gap: 5px;
+}
+
+@media (min-width: 768px) {
+  .footer-help h2 {
+  font-weight: 600;
+  font-size: 60px;
+  width: 320px;
+}
+.footer-bottom {
+  display: flex;
+}
+  .footer-top {
+  gap: 20px;
+}
+  .footer-col-right {
+  gap: 50px;
+}
+
+}
