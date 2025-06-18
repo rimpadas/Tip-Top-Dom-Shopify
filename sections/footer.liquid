@@ -1,5 +1,3 @@
-
-
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
   class="
@@ -15,97 +13,123 @@
     background_image_position: section.settings.background_image_position
   %}
 
-  <!-- <div
-    class="
-      spacing-style
-      layout-panel-flex
-      layout-panel-flex--{{ section.settings.content_direction }}
-      section-content-wrapper
-      {% if section.settings.vertical_on_mobile %} mobile-column{% endif %}
-    "
-    style="
-      {% render 'layout-panel-style', settings: section.settings %}
-      {%  render 'spacing-style', settings: section.settings %}
-    "
-  >
-    {% content_for 'blocks' %}
-  </div> -->
-<footer class="custom-footer">
-  <div class="footer-top">
-    <div class="footer-col-left">
-      <div class="footer-help">
-        <h2>How can we help you?</h2>
-        <a href="#" class="button-secondary">
-          <div>Follow On Shop</div>
-          <span class="footer-arrow-icon"><svg xmlns="http://www.w3.org/2000/svg" width="68" height="68" viewBox="0 0 68 68" fill="none">
-<rect y="34.043" width="47.4936" height="47.4936" rx="23.7468" transform="rotate(-45 0 34.043)" fill="#E02B07"/>
-<path d="M40.0052 28.6997C40.0052 28.1035 39.5219 27.6203 38.9258 27.6203H29.2112C28.6151 27.6203 28.1318 28.1035 28.1318 28.6997C28.1318 29.2958 28.6151 29.7791 29.2112 29.7791H37.8464V38.4143C37.8464 39.0104 38.3297 39.4937 38.9258 39.4937C39.5219 39.4937 40.0052 39.0104 40.0052 38.4143V28.6997ZM27.4771 40.1484L28.2403 40.9117L39.6891 29.4629L38.9258 28.6997L38.1626 27.9364L26.7138 39.3852L27.4771 40.1484Z" fill="#FFFAEE"/>
-</svg></span>
-        </a>
-      </div>
+  <!--
+    <div
+      class="
+        spacing-style
+        layout-panel-flex
+        layout-panel-flex--{{ section.settings.content_direction }}
+        section-content-wrapper
+        {% if section.settings.vertical_on_mobile %} mobile-column{% endif %}
+      "
+      style="
+        {% render 'layout-panel-style', settings: section.settings %}
+        {%  render 'spacing-style', settings: section.settings %}
+      "
+    >
+      {% content_for 'blocks' %}
     </div>
-    <div class="footer-col-right">
-      <div class="footer-links">
-        <ul>
-          <li><a href="/policies/refund-policy">/ Refund policy</a></li>
-          <li><a href="/policies/privacy-policy">/ Privacy policy</a></li>
-          <li><a href="/policies/terms-of-service">/ Terms of service</a></li>
-          <li><a href="/policies/shipping-policy">/ Shipping policy</a></li>
-          <li><a href="/pages/contact">/ Contact information</a></li>
-        </ul>
+  -->
+  <footer class="custom-footer">
+    {% if section.settings.footer_header != blank %}
+      <div class="footer-header">
+        <h2>{{ section.settings.footer_header }}</h2>
       </div>
-      <div class="footer-dropdowns">
-        <form method="post" action="{{ routes.cart_url }}" id="CountrySelectorForm">
-  <label for="CountrySelector">Country/region</label>
-  <select name="country_code" id="CountrySelector" onchange="this.form.submit()">
-    {% for country in localization.available_countries %}
-      <option value="{{ country.iso_code }}"
-        {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
-        {{ country.name }} | {{ country.currency.iso_code }}
-      </option>
-    {% endfor %}
-  </select>
-</form>
-        <div class="footer-language">
-          <label for="language_select">Language</label>
-          <select id="language_select" name="language">
-            <option value="en">ENG</option>
-            <option value="fr">FR</option>
-            <option value="es">ES</option>
-          </select>
+    {% endif %}
+    <div class="footer-top">
+      <div class="footer-col-left">
+        <div class="footer-help">
+          <h2>{{ section.settings.help_title }}</h2>
+          <a href="{{ section.settings.button_link }}" class="button-secondary">
+            <div>{{ section.settings.button_label }}</div>
+            <span class="footer-arrow-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="68" height="68" viewBox="0 0 68 68" fill="none">
+                <rect y="34.043" width="47.4936" height="47.4936" rx="23.7468" transform="rotate(-45 0 34.043)" fill="#E02B07"/>
+                <path d="M40.0052 28.6997C40.0052 28.1035 39.5219 27.6203 38.9258 27.6203H29.2112C28.6151 27.6203 28.1318 28.1035 28.1318 28.6997C28.1318 29.2958 28.6151 29.7791 29.2112 29.7791H37.8464V38.4143C37.8464 39.0104 38.3297 39.4937 38.9258 39.4937C39.5219 39.4937 40.0052 39.0104 40.0052 38.4143V28.6997ZM27.4771 40.1484L28.2403 40.9117L39.6891 29.4629L38.9258 28.6997L38.1626 27.9364L26.7138 39.3852L27.4771 40.1484Z" fill="#FFFAEE"/>
+              </svg>
+            </span>
+          </a>
         </div>
-        <!-- <form method="post" action="{{ routes.localizations_url }}" id="LanguageSelectorForm">
-  <label for="LanguageSelector">Language</label>
-  <select name="locale_code" id="LanguageSelector" onchange="this.form.submit()">
-    {% for locale in localization.available_locales %}
-      <option value="{{ locale.iso_code }}"
-        {% if locale.iso_code == localization.locale.iso_code %}selected{% endif %}>
-        {{ locale.endonym_name }}
-      </option>
-    {% endfor %}
-  </select>
-</form> -->
+      </div>
+      <div class="footer-col-right">
+        <div class="footer-links">
+          <ul>
+            {% for link in linklists.footer.links %}
+              <li>
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="footer-dropdowns">
+          {% if section.settings.show_country_selector %}
+          <form method="post" action="{{ routes.cart_url }}" id="CountrySelectorForm">
+            <label for="CountrySelector">Country/region</label>
+            <select name="country_code" id="CountrySelector" onchange="this.form.submit()">
+              {% for country in localization.available_countries %}
+                <option
+                  value="{{ country.iso_code }}"
+                  {% if country.iso_code == localization.country.iso_code %}
+                    selected
+                  {% endif %}
+                >
+                  {{ country.name }} | {{ country.currency.iso_code }}
+                </option>
+              {% endfor %}
+            </select>
+          </form>
+          {% endif %}
+          {% if section.settings.show_language_selector %}
+          <div class="footer-language">
+            <label for="language_select">Language</label>
+            <select id="language_select" name="language">
+              <option value="en">ENG</option>
+              <option value="fr">FR</option>
+              <option value="es">ES</option>
+            </select>
+          </div>
+          {% endif %}
+        </div>
       </div>
     </div>
-  </div>
-
- <div class="footer-bottom">
-  <p>© {{ 'now' | date: "%Y" }}, Tip Top Dorm Shop. Powered by Shopify</p>
-  <div class="footer-payments">
-    <img src="{{ 'Visa.svg' | asset_url }}" width="34" height="23" alt="Visa">
-    <img src="{{ 'Amex.svg' | asset_url }}" width="34" height="23" alt="Visa">
-    <img src="{{ 'Mastercard.svg' | asset_url }}" width="34" height="23" alt="Mastercard">
-    <img src="{{ 'PayPal.svg' | asset_url }}" width="34" height="23" alt="PayPal">
-      <img src="{{ 'GooglePay.svg' | asset_url }}" width="34" height="23" alt="PayPal">
-      <img src="{{ 'ApplePay.svg' | asset_url }}" width="34" height="23" alt="PayPal">
-      <img src="{{ 'gpay.svg' | asset_url }}" width="34" height="23" alt="PayPal">
-  </div>
-</div>
-  <div><img src="{{ 'footer-watermark.webp' | asset_url }}" width="auto" height="auto" alt="PayPal"></div>
-</footer>
-
-
-
+    <div class="footer-bottom">
+      <p>
+        {% if section.settings.copyright_text != blank %}
+          {{ section.settings.copyright_text }}
+        {% else %}
+          © {{ 'now' | date: '%Y' }}, {{ section.settings.store_name }}. Powered by Shopify
+        {% endif %}
+      </p>
+      <div class="footer-payments">
+        {% if section.settings.payment_image_1 %}
+          <img src="{{ section.settings.payment_image_1 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 1">
+        {% endif %}
+        {% if section.settings.payment_image_2 %}
+          <img src="{{ section.settings.payment_image_2 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 2">
+        {% endif %}
+        {% if section.settings.payment_image_3 %}
+          <img src="{{ section.settings.payment_image_3 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 3">
+        {% endif %}
+        {% if section.settings.payment_image_4 %}
+          <img src="{{ section.settings.payment_image_4 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 4">
+        {% endif %}
+        {% if section.settings.payment_image_5 %}
+          <img src="{{ section.settings.payment_image_5 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 5">
+        {% endif %}
+        {% if section.settings.payment_image_6 %}
+          <img src="{{ section.settings.payment_image_6 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 6">
+        {% endif %}
+        {% if section.settings.payment_image_7 %}
+          <img src="{{ section.settings.payment_image_7 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 7">
+        {% endif %}
+      </div>
+    </div>
+    <div>
+      {% if section.settings.footer_watermark %}
+        <img src="{{ section.settings.footer_watermark | image_url: width: 1454 }}" width="auto" height="auto" alt="Footer Watermark">
+      {% endif %}
+    </div>
+  </footer>
 </div>
 
 {% schema %}
@@ -125,9 +149,6 @@
     },
     {
       "type": "email-signup"
-    },
-    {
-      "type": "follow-on-shop"
     },
     {
       "type": "footer-utilities"
@@ -161,6 +182,92 @@
     "groups": ["footer"]
   },
   "settings": [
+    {
+      "type": "text",
+      "id": "footer_header",
+      "label": "Footer Header"
+    },
+    {
+      "type": "text",
+      "id": "help_title",
+      "label": "Help Title",
+      "default": "Need help?"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Help Button Label",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Help Button Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show Country/Region Selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "Show Language Selector",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "footer_watermark",
+      "label": "Footer Watermark Image"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "© Tip Top Dorm Shop. Powered by Shopify"
+    },
+    {
+      "type": "text",
+      "id": "store_name",
+      "label": "Store Name",
+      "default": "Tip Top Dorm Shop"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image_1",
+      "label": "Payment Option 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image_2",
+      "label": "Payment Option 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image_3",
+      "label": "Payment Option 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image_4",
+      "label": "Payment Option 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image_5",
+      "label": "Payment Option 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image_6",
+      "label": "Payment Option 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image_7",
+      "label": "Payment Option 7"
+    },
     {
       "type": "header",
       "content": "t:content.layout"

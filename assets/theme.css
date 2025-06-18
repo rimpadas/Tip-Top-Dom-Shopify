@@ -12,7 +12,7 @@
 
 .nav-menu a {
   text-decoration: none;
-  color: ##343A42;
+  color: #343A42;
   font-weight: 400;
   position: relative;
   font-size: 18px;
@@ -118,15 +118,12 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 2;
 }
 
 .hover-card:hover .hover-card-button {
   opacity: 1;
   pointer-events: auto;
-}
-
-.hover-card-button {
-  z-index: 2;
 }
 
 /* footer */
@@ -153,13 +150,12 @@
 }
 
 .button-secondary {
-  display: inline-block;
+  display: flex;
   padding: 0px 12px 13px 0px;
   color: #090808;
   background-color: #FFFAEE;
   font-size: 22.38px;
   font-weight: 500;
-  display: flex;
   align-items: center;
   text-decoration: none;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -204,7 +200,6 @@
   margin-top: 12px;
   color: #090808;
   font-size: 18px;
-  font-weight: bold;
 }
 
 .footer-dropdowns select {
@@ -233,7 +228,7 @@
   .footer-help h2 {
   font-weight: 600;
   font-size: 60px;
-  width: 320px;
+  width: 345px;
 }
 .footer-bottom {
   display: flex;
