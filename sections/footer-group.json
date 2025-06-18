@@ -189,7 +189,7 @@
                   "type": "menu",
                   "settings": {
                     "menu": "footer",
-                    "heading": "How can we help you?/",
+                    "heading": "How can we help you?",
                     "menu_spacing": 30,
                     "show_as_accordion": false,
                     "accordion_icon": "caret",
