@@ -72,7 +72,6 @@
         "payment_image_4": "shopify://shop_images/PayPal.svg",
         "payment_image_5": "shopify://shop_images/GooglePay.svg",
         "payment_image_6": "shopify://shop_images/ApplePay.svg",
-        "payment_image_7": "shopify://shop_images/image_31.png",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
