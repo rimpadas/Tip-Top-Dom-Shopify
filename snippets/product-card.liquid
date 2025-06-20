@@ -89,19 +89,7 @@
     "
     ref="productCardLink"
   >
-    <div class="product-card__header-row" style="display: flex; align-items: center; gap: 0.5em;">
-      {%- comment -%} Render product title {%- endcomment -%}
-      {% render 'product-title', product: product %}
-      {%- if has_quick_add -%}
-        <div class="product-card__quick-add-inline">
-          {% render 'quick-add-button', product: product %}
-        </div>
-      {%- endif -%}
-    </div>
-    {%- comment -%} Render the rest of the children (e.g., image, price, etc.) {%- endcomment -%}
-    <div class="product-card__body">
-      {{ children }}
-    </div>
+    {{ children }}
   </a>
 </product-card>
 {%- if settings.transition_to_main_product -%}
