@@ -59,7 +59,7 @@
   data-product-transition="{{ settings.transition_to_main_product }}"
   {{ block.shopify_attributes }}
 >
-  <!-- <a
+  <a
     id="{{ product_card_id | md5 }}"
     {% unless onboarding %}
       href="{{ product.selected_or_first_available_variant.url }}"
@@ -90,7 +90,7 @@
     ref="productCardLink"
   >
     {{ children }}
-  </a> -->
+  </a>
 </product-card>
 {%- if settings.transition_to_main_product -%}
   </product-card-link>
