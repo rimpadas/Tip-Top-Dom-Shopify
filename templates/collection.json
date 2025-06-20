@@ -198,7 +198,7 @@
             "product": "{{ closest.product }}",
             "product_card_gap": 0,
             "inherit_color_scheme": false,
-            "color_scheme": "scheme-e1e09ff5-6396-47cd-ad7a-c05470cf2a2e",
+            "color_scheme": "scheme-9d15b25f-e19d-44fd-af55-c1d346ad8e3c",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
