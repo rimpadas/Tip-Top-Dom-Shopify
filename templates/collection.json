@@ -324,7 +324,7 @@
         "p {font-size: 25px;}",
         ".product-card {border: 1px solid #ddd; border-radius: 30px; overflow: hidden; background-color: #fffaee;}",
         ".facets__label {font-size: 18px;}",
-        ".facets__status-wrapper {font-size: 18px; }"
+        ".products-count-wrapper {color: #ed3712; font-size: 28px;}"
       ],
       "settings": {
         "layout_type": "grid",
