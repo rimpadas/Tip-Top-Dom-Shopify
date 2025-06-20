@@ -264,3 +264,31 @@
 .product-list-title .cart-icon:hover {
   fill: #E02B07;
 }
+
+.product-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.product-card-title-price {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card-price {
+  font-size: 0.9em;
+  color: var(--price-color, #333);
+}
+
+.product-price--sale {
+  color: #e02b07;
+  font-weight: bold;
+}
+
+.product-price--compare {
+  text-decoration: line-through;
+  margin-left: 0.5rem;
+  color: #888;
+}
