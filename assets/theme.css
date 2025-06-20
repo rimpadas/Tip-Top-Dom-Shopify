@@ -264,8 +264,3 @@
 .product-list-title .cart-icon:hover {
   fill: #E02B07;
 }
-.product-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
