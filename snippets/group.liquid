@@ -63,10 +63,27 @@
   >
     {{- children -}}
   </div> -->
+
   <div class="product-card-header">
-  <h3 class="product-card-title">
-    <a href="{{ product.url }}">{{ product.title }}</a>
-  </h3>
+  <div class="product-card-title-price">
+    <h3 class="product-card-title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    <div class="product-card-price">
+      {% if product.compare_at_price > product.price %}
+        <span class="product-price--sale">
+          {{ product.price | money }}
+        </span>
+        <span class="product-price--compare">
+          {{ product.compare_at_price | money }}
+        </span>
+      {% else %}
+        <span class="product-price">
+          {{ product.price | money }}
+        </span>
+      {% endif %}
+    </div>
+  </div>
 
   <quick-add-component
     class="quick-add color-{{ settings.quick_add_color_scheme }}"
@@ -104,6 +121,7 @@
     </product-form-component>
   </quick-add-component>
 </div>
+
 
 </div>
 
