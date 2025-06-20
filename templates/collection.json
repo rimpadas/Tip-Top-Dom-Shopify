@@ -344,7 +344,8 @@
       "custom_css": [
         ".product-badges__badge {background-color: #e02b07; color: #fff; border-radius: 5px; font-weight: 600; padding: 8px;}",
         "p {font-weight: 600;}",
-        ".product-card {border: 1px solid #ddd; border-radius: 30px; overflow: hidden; background-color: #fffaee;}"
+        ".product-card {border: 1px solid #ddd; border-radius: 30px; overflow: hidden; background-color: #fffaee;}",
+        "p {font-size: 28px;}"
       ],
       "settings": {
         "layout_type": "grid",
