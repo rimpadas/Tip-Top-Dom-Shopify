@@ -76,30 +76,6 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "image_dYcqKa": {
-              "type": "image",
-              "name": "t:names.image",
-              "disabled": true,
-              "settings": {
-                "image": "{{ closest.collection.image }}",
-                "link": "",
-                "image_ratio": "adapt",
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "text_fkD4XY": {
               "type": "text",
               "name": "Text",
@@ -128,7 +104,6 @@
             }
           },
           "block_order": [
-            "image_dYcqKa",
             "text_fkD4XY"
           ]
         }
