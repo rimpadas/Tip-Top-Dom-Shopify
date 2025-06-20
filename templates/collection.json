@@ -137,6 +137,9 @@
         "text_tqQTNE",
         "group_KwyQPe"
       ],
+      "custom_css": [
+        ".h1 {font-size: 60px}"
+      ],
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
