@@ -341,6 +341,11 @@
           ]
         }
       },
+      "custom_css": [
+        ".product-card {border: 1px solid #ddd; border-radius: 30px;}",
+        ".product-badges__badge {background-color: #e02b07; color: #fff; border-radius: 12.29px; font-weight: 600;}",
+        "p {font-weight: 600;}"
+      ],
       "settings": {
         "layout_type": "grid",
         "product_card_size": "medium",
