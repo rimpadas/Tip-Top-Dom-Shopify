@@ -342,13 +342,13 @@
         }
       },
       "custom_css": [
-        ".product-card {border: 1px solid #ddd; border-radius: 30px;}",
-        ".product-badges__badge {background-color: #e02b07; color: #fff; border-radius: 12.29px; font-weight: 600;}",
+        ".product-card {border: 1px solid #ddd; border-radius: 12px;}",
+        ".product-badges__badge {background-color: #e02b07; color: #fff; border-radius: 12px; font-weight: 600;}",
         "p {font-weight: 600;}"
       ],
       "settings": {
         "layout_type": "grid",
-        "product_card_size": "large",
+        "product_card_size": "medium",
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
         "full_width_on_mobile": false,
