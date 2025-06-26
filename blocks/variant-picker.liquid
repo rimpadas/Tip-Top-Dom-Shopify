@@ -1,13 +1,65 @@
-
-
 {% liquid
   assign product_resource = block.settings.product
   if request.visual_preview_mode and product_resource == blank
     assign product_resource = collections.all.products.first
   endif
--%}
+%}
 
-{% render 'variant-main-picker', product_resource: product_resource %}
+{% if product_resource and product_resource.has_only_default_variant == false %}
+ <div class="custom-variant-picker text-{{ block.settings.alignment }}">
+  <div class="variant-row">
+    <!-- 🎨 Color Picker -->
+    <div class="color-picker">
+      <div class="custom-label">
+        Colour:
+        <span class="selected-color" id="selected-color"></span>
+      </div>
+      <div class="custom-variant-items">
+        {% for value in product_resource.options_with_values[0].values %}
+          {% assign handleized = value | handle %}
+          <div class="swatch-wrapper">
+            <input
+              type="radio"
+              id="Color-{{ handleized }}"
+              name="options[Color]"
+              value="{{ value }}"
+              class="swatch-input"
+              onchange="document.getElementById('selected-color').textContent = '{{ value }}';"
+              {% if forloop.first %}checked{% endif %}
+            >
+            <label
+              for="Color-{{ handleized }}"
+              class="swatch-label"
+              style="background-color: {{ handleized | replace: '-', ' ' }};"
+              title="{{ value }}"
+            ></label>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 🔢 Quantity Picker -->
+    <div class="quantity-picker">
+      <label for="Quantity-{{ product.id }}" class="custom-label">Quantity:</label>
+      <div class="quantity-wrapper">
+        <button type="button" class="qty-btn" data-action="decrease">−</button>
+        <input
+          type="number"
+          id="Quantity-{{ product.id }}"
+          name="quantity"
+          value="01"
+          min="1"
+          class="qty-display"
+        >
+        <button type="button" class="qty-btn" data-action="increase">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+
 
 {% schema %}
 {
@@ -107,3 +159,23 @@
   ]
 }
 {% endschema %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.quantity-wrapper').forEach(wrapper => {
+    const input = wrapper.querySelector('.qty-display');
+    const decrease = wrapper.querySelector('[data-action="decrease"]');
+    const increase = wrapper.querySelector('[data-action="increase"]');
+
+    decrease.addEventListener('click', () => {
+      let value = parseInt(input.value, 10) || 1;
+      value = Math.max(1, value - 1);
+      input.value = value.toString().padStart(2, '0');
+    });
+
+    increase.addEventListener('click', () => {
+      let value = parseInt(input.value, 10) || 1;
+      input.value = (value + 1).toString().padStart(2, '0');
+    });
+  });
+});
+</script>

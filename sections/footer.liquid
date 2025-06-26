@@ -63,31 +63,41 @@
         </div>
         <div class="footer-dropdowns">
           {% if section.settings.show_country_selector %}
-          <form method="post" action="{{ routes.cart_url }}" id="CountrySelectorForm">
-            <label for="CountrySelector">Country/region</label>
-            <select name="country_code" id="CountrySelector" onchange="this.form.submit()">
-              {% for country in localization.available_countries %}
-                <option
-                  value="{{ country.iso_code }}"
-                  {% if country.iso_code == localization.country.iso_code %}
-                    selected
-                  {% endif %}
-                >
-                  {{ country.name }} | {{ country.currency.iso_code }}
-                </option>
-              {% endfor %}
-            </select>
-          </form>
+            <form method="post" action="{{ routes.cart_url }}" id="CountrySelectorForm">
+              <label for="CountrySelector">Country/region</label>
+              <select name="country_code" id="CountrySelector" onchange="this.form.submit()">
+                {% for country in localization.available_countries %}
+                  <option
+                    value="{{ country.iso_code }}"
+                    {% if country.iso_code == localization.country.iso_code %}
+                      selected
+                    {% endif %}
+                  >
+                    {{ country.name }} | {{ country.currency.iso_code }}
+                  </option>
+                {% endfor %}
+              </select>
+            </form>
           {% endif %}
-          {% if section.settings.show_language_selector %}
-          <div class="footer-language">
-            <label for="language_select">Language</label>
-            <select id="language_select" name="language">
-              <option value="en">ENG</option>
-              <option value="fr">FR</option>
-              <option value="es">ES</option>
-            </select>
-          </div>
+
+          {% if section.settings.show_language_selector and localization.available_languages.size > 1 %}
+            <div class="footer-language">
+              <label for="language_select">Language</label>
+              <form method="post" action="{{ localization.language_form_url }}">
+                <select name="language_code" id="language_select" onchange="this.form.submit()">
+                  {% for language in localization.available_languages %}
+                    <option
+                      value="{{ language.iso_code }}"
+                      {% if language.iso_code == localization.language.iso_code %}
+                        selected
+                      {% endif %}
+                    >
+                      {{ language.endonym_name | capitalize }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </form>
+            </div>
           {% endif %}
         </div>
       </div>
@@ -102,31 +112,71 @@
       </p>
       <div class="footer-payments">
         {% if section.settings.payment_image_1 %}
-          <img src="{{ section.settings.payment_image_1 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 1">
+          <img
+            src="{{ section.settings.payment_image_1 | image_url: width: 34 }}"
+            width="auto"
+            height="auto"
+            alt="Payment Option 1"
+          >
         {% endif %}
         {% if section.settings.payment_image_2 %}
-          <img src="{{ section.settings.payment_image_2 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 2">
+          <img
+            src="{{ section.settings.payment_image_2 | image_url: width: 34 }}"
+            width="auto"
+            height="auto"
+            alt="Payment Option 2"
+          >
         {% endif %}
         {% if section.settings.payment_image_3 %}
-          <img src="{{ section.settings.payment_image_3 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 3">
+          <img
+            src="{{ section.settings.payment_image_3 | image_url: width: 34 }}"
+            width="auto"
+            height="auto"
+            alt="Payment Option 3"
+          >
         {% endif %}
         {% if section.settings.payment_image_4 %}
-          <img src="{{ section.settings.payment_image_4 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 4">
+          <img
+            src="{{ section.settings.payment_image_4 | image_url: width: 34 }}"
+            width="auto"
+            height="auto"
+            alt="Payment Option 4"
+          >
         {% endif %}
         {% if section.settings.payment_image_5 %}
-          <img src="{{ section.settings.payment_image_5 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 5">
+          <img
+            src="{{ section.settings.payment_image_5 | image_url: width: 34 }}"
+            width="auto"
+            height="auto"
+            alt="Payment Option 5"
+          >
         {% endif %}
         {% if section.settings.payment_image_6 %}
-          <img src="{{ section.settings.payment_image_6 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 6">
+          <img
+            src="{{ section.settings.payment_image_6 | image_url: width: 34 }}"
+            width="auto"
+            height="auto"
+            alt="Payment Option 6"
+          >
         {% endif %}
         {% if section.settings.payment_image_7 %}
-          <img src="{{ section.settings.payment_image_7 | image_url: width: 34 }}" width="auto" height="auto" alt="Payment Option 7">
+          <img
+            src="{{ section.settings.payment_image_7 | image_url: width: 34 }}"
+            width="auto"
+            height="auto"
+            alt="Payment Option 7"
+          >
         {% endif %}
       </div>
     </div>
     <div>
       {% if section.settings.footer_watermark %}
-        <img src="{{ section.settings.footer_watermark | image_url: width: 1454 }}" width="auto" height="auto" alt="Footer Watermark">
+        <img
+          src="{{ section.settings.footer_watermark | image_url: width: 1454 }}"
+          width="auto"
+          height="auto"
+          alt="Footer Watermark"
+        >
       {% endif %}
     </div>
   </footer>
